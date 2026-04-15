@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokédex</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- TERRARIA BACKGROUND CANVAS -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- LOADING SCREEN -->
+  <div id="loading-screen">
+    <div class="load-pokeball">
+      <div class="load-pb-top"></div>
+      <div class="load-pb-mid"></div>
+      <div class="load-pb-btn"></div>
+      <div class="load-pb-bottom"></div>
+    </div>
+    <div class="load-title">POKÉDEX</div>
+    <div class="load-subtitle">Initializing all generations...</div>
+    <div class="load-bar-wrap">
+      <div class="load-bar-track">
+        <div class="load-bar-fill" id="loadBarFill"></div>
+        <div class="load-bar-shine"></div>
+      </div>
+      <div class="load-bar-labels">
+        <span id="loadInfo" class="load-count">0 / 1025</span>
+        <span id="loadPct" class="load-pct">0%</span>
+      </div>
+    </div>
+    <div class="load-tip">✦ Including Legendaries, Mythicals &amp; all Generations ✦</div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app" class="app-hidden">
+    <header>
+      <div class="logo">Pokédex</div>
+      <p class="subtitle">All generations · 1025 Pokémon · Search &amp; explore</p>
+    </header>
+
+    <div class="controls">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search" placeholder="Search Pokémon by name..." autocomplete="off" />
+        <ul id="suggestions"></ul>
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-type="all" style="background:#555;color:white">All</button>
+        <button class="filter-btn t-fire" data-type="fire" style="color:#000">🔥 Fire</button>
+        <button class="filter-btn t-water" data-type="water" style="color:#000">💧 Water</button>
+        <button class="filter-btn t-grass" data-type="grass" style="color:#000">🌿 Grass</button>
+        <button class="filter-btn t-electric" data-type="electric" style="color:#000">⚡ Electric</button>
+        <button class="filter-btn t-psychic" data-type="psychic" style="color:#000">🔮 Psychic</button>
+        <button class="filter-btn t-ice" data-type="ice" style="color:#000">❄️ Ice</button>
+        <button class="filter-btn t-dragon" data-type="dragon" style="color:#fff">🐉 Dragon</button>
+        <button class="filter-btn t-ghost" data-type="ghost" style="color:#fff">👻 Ghost</button>
+        <button class="filter-btn t-dark" data-type="dark" style="color:#fff">🌑 Dark</button>
+        <button class="filter-btn t-fairy" data-type="fairy" style="color:#000">✨ Fairy</button>
+        <button class="filter-btn t-fighting" data-type="fighting" style="color:#000">👊 Fighting</button>
+        <button class="filter-btn t-poison" data-type="poison" style="color:#000">☠️ Poison</button>
+        <button class="filter-btn t-normal" data-type="normal" style="color:#000">⭕ Normal</button>
+        <button class="filter-btn t-rock" data-type="rock" style="color:#000">🪨 Rock</button>
+        <button class="filter-btn t-ground" data-type="ground" style="color:#000">🌍 Ground</button>
+        <button class="filter-btn t-bug" data-type="bug" style="color:#000">🐛 Bug</button>
+        <button class="filter-btn t-steel" data-type="steel" style="color:#000">⚙️ Steel</button>
+        <button class="filter-btn t-flying" data-type="flying" style="color:#000">🦅 Flying</button>
+      </div>
+    </div>
+
+    <p class="stats-bar" id="statsBar">Loading Pokémon...</p>
+
+    <div id="pokemon-container">
+      <div class="loading">
+        <div class="pokeball-spin"></div>
+        Loading Pokémon data...
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
